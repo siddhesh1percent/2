@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nakshatra — My Forever</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Bodoni+Moda:ital,opsz,wght@0,6..96,300;0,6..96,400;1,6..96,300;1,6..96,400&family=Jost:wght@100;200;300&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#08050a;
+  --bone:#f2e8de;
+  --ash:#bfad9e;
+  --ember:#b0402a;
+  --nude:#e4c9b8;
+  --gold:#d4a84b;
+  --sunf:#f9c23c;
+}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--ink);color:var(--bone);
+  font-family:'Jost',sans-serif;font-weight:200;
+  overflow-x:hidden;cursor:none;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.04;pointer-events:none;z-index:9000;mix-blend-mode:overlay;
+}
+ 
+/* ── CURSOR ── */
+#dot{position:fixed;width:5px;height:5px;background:var(--bone);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+#ring{position:fixed;width:28px;height:28px;border:1px solid rgba(242,232,222,.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+#canvas{position:fixed;inset:0;pointer-events:none;z-index:1;}
+#pbar{position:fixed;top:0;left:0;height:1px;background:linear-gradient(90deg,var(--sunf),var(--nude));z-index:8999;width:0;}
+ 
+/* ── SUNFLOWER BURST ── */
+.sf{
+  position:fixed;pointer-events:none;z-index:9997;
+  font-size:1.6rem;line-height:1;
+  animation:sffall linear forwards;
+  will-change:transform,opacity;
+}
+@keyframes sffall{
+  0%  {opacity:0;transform:translate(0,0) rotate(0deg) scale(.4);}
+  8%  {opacity:1;transform:translate(var(--dx1),var(--dy1)) rotate(40deg) scale(1.1);}
+  100%{opacity:0;transform:translate(var(--dx2),var(--dy2)) rotate(var(--rot)) scale(.7);}
+}
+ 
+/* ── FLOATING HEARTS ── */
+.fh{
+  position:fixed;pointer-events:none;z-index:9996;
+  font-size:1rem;animation:fhrise linear forwards;
+  will-change:transform,opacity;
+}
+@keyframes fhrise{
+  0%  {opacity:0;transform:translateY(0) scale(.5);}
+  15% {opacity:.9;}
+  100%{opacity:0;transform:translateY(-180px) scale(1) rotate(var(--hr));}
+}
+ 
+/* ── AMBIENT HEARTS on canvas overlay ── */
+#hcanvas{position:fixed;inset:0;pointer-events:none;z-index:2;}
+ 
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:2rem 3.5rem;display:flex;justify-content:space-between;align-items:center;}
+.nav-n{font-family:'IM Fell English',serif;font-style:italic;font-size:1rem;color:rgba(242,232,222,.45);}
+.nav-s{font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(242,232,222,.2);}
+ 
+section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;}
+ 
+/* ── §1 HERO ── */
+#s1{padding:0 8vw;overflow:hidden;}
+#s1::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 65% at 65% 55%,#2d0e0f1a 0%,transparent 70%);pointer-events:none;}
+.ey{font-size:clamp(.58rem,.85vw,.72rem);letter-spacing:.55em;text-transform:uppercase;color:var(--ash);margin-bottom:2.5rem;opacity:0;animation:fa .9s 1s ease forwards;}
+.nm{font-family:'Bodoni Moda',serif;font-size:clamp(5rem,16vw,17rem);font-weight:300;line-height:.88;letter-spacing:-.02em;}
+.nm span{display:block;overflow:hidden;}
+.nm span>span{display:block;opacity:0;transform:translateY(105%);animation:su 1.1s cubic-bezier(.22,1,.36,1) forwards;}
+.nm span:nth-child(1)>span{animation-delay:.25s;}
+.nm span:nth-child(2)>span{animation-delay:.42s;font-style:italic;font-weight:300;color:transparent;-webkit-text-stroke:1.2px rgba(242,232,222,.22);}
+.tg{margin-top:2.8rem;font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(1rem,2vw,1.7rem);color:var(--ash);opacity:0;animation:fa .9s 1.3s ease forwards;}
+.vl{position:absolute;right:8vw;bottom:9vh;width:1px;height:72px;background:linear-gradient(180deg,transparent,var(--ash));opacity:0;animation:fa 1s 1.8s ease forwards;}
+.hint{position:absolute;bottom:3vh;left:50%;transform:translateX(-50%);font-size:.6rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(242,232,222,.18);opacity:0;animation:fa 1s 2.2s ease forwards;}
+ 
+/* ── §2 TOGETHER ── */
+#s2{padding:13vh 8vw;background:#0c070e;}
+.s2w{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:end;}
+.s2l{padding-right:5.5vw;border-right:1px solid rgba(242,232,222,.06);}
+.s2r{padding-left:5.5vw;padding-bottom:1.5rem;}
+.lbl{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(242,232,222,.2);margin-bottom:2.5rem;}
+.bs{font-family:'Bodoni Moda',serif;font-size:clamp(2.5rem,5.5vw,5rem);font-weight:300;line-height:1.06;letter-spacing:-.01em;}
+.bs em{font-style:italic;color:var(--ash);}
+.bp{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(.9rem,1.4vw,1.18rem);line-height:2;color:rgba(242,232,222,.48);margin-top:2rem;}
+.an{font-family:'Bodoni Moda',serif;font-size:clamp(4.5rem,11vw,9.5rem);font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(242,232,222,.07);line-height:1;display:block;margin-bottom:.8rem;}
+.pq{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(1.3rem,2.7vw,2.3rem);font-weight:300;color:var(--nude);line-height:1.4;}
+ 
+/* ── DIVIDER ── */
+.dl{position:relative;z-index:2;height:1px;background:rgba(242,232,222,.06);margin:0 8vw;}
+.dl::before{content:attr(data-t);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--ink);padding:0 1.2rem;font-family:'IM Fell English',serif;font-style:italic;font-size:.85rem;color:rgba(242,232,222,.18);white-space:nowrap;letter-spacing:.1em;}
+ 
+/* ── §3 HER EYES ── */
+#s3{padding:14vh 8vw;background:#0a0610;}
+.s3i{max-width:800px;}
+.eyeline{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(2.8rem,7vw,7rem);
+  font-weight:300;line-height:1;
+  letter-spacing:-.015em;
+  margin-bottom:3rem;
+}
+.eyeline span{display:block;}
+.eyeline .sk{color:transparent;-webkit-text-stroke:1px rgba(242,232,222,.18);}
+.eyeline .gl{
+  font-style:italic;
+  background:linear-gradient(90deg,var(--gold),var(--sunf),var(--nude));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(212,168,75,.3));
+}
+.mq{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(1.4rem,3vw,2.7rem);font-weight:300;line-height:1.55;position:relative;padding-left:2rem;}
+.mq::before{content:'';position:absolute;left:0;top:.35em;width:2px;height:calc(100% - .7em);background:linear-gradient(180deg,var(--sunf),transparent);}
+.st{margin-top:2.8rem;font-size:clamp(.75rem,1.1vw,.9rem);letter-spacing:.14em;text-transform:uppercase;color:rgba(242,232,222,.25);line-height:2.3;max-width:540px;}
+ 
+/* ── §4 HER BEAUTY ── */
+#s4{padding:14vh 8vw;background:#09060c;}
+.beauty-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:8vw;align-items:center;}
+.bg-left .bigword{
+  font-family:'Bodoni Moda',serif;font-style:italic;
+  font-size:clamp(4rem,11vw,10rem);font-weight:300;line-height:.9;
+  color:transparent;-webkit-text-stroke:1px rgba(242,232,222,.12);
+  margin-bottom:2rem;
+}
+.bg-left .desc{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(1rem,1.6vw,1.28rem);line-height:2;color:rgba(242,232,222,.5);}
+.bg-right{}
+.beauty-line{padding:1.8rem 0;border-bottom:1px solid rgba(242,232,222,.06);}
+.beauty-line:first-child{border-top:1px solid rgba(242,232,222,.06);}
+.bl-num{font-family:'Bodoni Moda',serif;font-size:.75rem;color:rgba(242,232,222,.15);letter-spacing:.2em;margin-bottom:.5rem;}
+.bl-title{font-family:'IM Fell English',serif;font-style:italic;font-size:1.05rem;color:var(--nude);margin-bottom:.4rem;}
+.bl-body{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(242,232,222,.22);line-height:2;}
+ 
+/* ── §5 DECLARATION ── */
+#s5{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:10vh 8vw;background:#070508;overflow:hidden;}
+.s5bg{position:absolute;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(14vw,22vw,26vw);font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(242,232,222,.03);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none;}
+.s5c{position:relative;}
+.s5e{font-size:.6rem;letter-spacing:.6em;text-transform:uppercase;color:rgba(242,232,222,.18);margin-bottom:3rem;}
+.s5d{font-family:'Bodoni Moda',serif;font-size:clamp(3rem,9vw,8.5rem);font-weight:300;line-height:.95;letter-spacing:-.015em;}
+.s5d .il{font-style:italic;display:block;color:var(--ash);}
+.s5s{margin-top:3rem;font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(.9rem,1.8vw,1.3rem);color:rgba(242,232,222,.35);letter-spacing:.06em;}
+.s5hearts{margin-top:2rem;font-size:1.6rem;letter-spacing:.4rem;animation:pulse-all 2s ease-in-out infinite;}
+@keyframes pulse-all{0%,100%{transform:scale(1);filter:drop-shadow(0 0 0px transparent);}50%{transform:scale(1.08);filter:drop-shadow(0 0 18px rgba(249,194,60,.5));}}
+ 
+/* ── §6 SOUL ── */
+#s6{padding:14vh 8vw;background:#0b0710;}
+.s6inner{max-width:760px;}
+.soul-header{font-family:'Bodoni Moda',serif;font-size:clamp(2.2rem,5.5vw,5rem);font-weight:300;line-height:1.1;margin-bottom:3rem;}
+.soul-header em{font-style:italic;color:var(--ash);}
+.soul-body p{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(.95rem,1.5vw,1.22rem);line-height:2.1;color:rgba(242,232,222,.5);margin-bottom:1.8rem;}
+.soul-body p strong{font-style:normal;font-weight:400;color:var(--nude);}
+ 
+/* ── §7 LOOKS / HER ── */
+#s7{padding:14vh 8vw;background:#09060c;}
+.her-layout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(242,232,222,.06);}
+.her-cell{background:#09060c;padding:3.5rem 2.5rem;transition:background .4s ease,transform .4s ease;position:relative;overflow:hidden;}
+.her-cell:hover{background:#120e18;transform:translateY(-4px);}
+.her-cell::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--sunf),transparent);opacity:0;transition:opacity .4s ease;}
+.her-cell:hover::before{opacity:1;}
+.hc-icon{font-size:1.8rem;margin-bottom:1.5rem;display:block;transition:transform .3s ease;}
+.her-cell:hover .hc-icon{transform:scale(1.2) rotate(8deg);}
+.hc-title{font-family:'IM Fell English',serif;font-style:italic;font-size:1.1rem;color:var(--nude);margin-bottom:.8rem;}
+.hc-body{font-size:.75rem;letter-spacing:.06em;line-height:2.1;color:rgba(242,232,222,.25);text-transform:uppercase;}
+ 
+/* ── §8 VOWS GRID ── */
+#s8{padding:0;background:#08050a;}
+.s8g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(242,232,222,.055);}
+.sc{background:#08050a;padding:3.5rem 2.5rem;transition:background .35s ease;}
+.sc:hover{background:#130d15;}
+.cn{font-family:'Bodoni Moda',serif;font-size:2.2rem;font-weight:300;color:rgba(242,232,222,.07);display:block;margin-bottom:1.6rem;}
+.ct{font-family:'IM Fell English',serif;font-style:italic;font-size:1.18rem;color:var(--nude);margin-bottom:.8rem;transition:color .3s;}
+.sc:hover .ct{color:var(--bone);}
+.cb{font-size:.75rem;letter-spacing:.07em;line-height:2.1;color:rgba(242,232,222,.25);text-transform:uppercase;}
+ 
+/* ── §9 LOVE LETTER ── */
+#s9{padding:14vh 8vw;background:#0c0810;}
+.letter-wrap{max-width:700px;}
+.letter-from{font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(242,232,222,.2);margin-bottom:3rem;}
+.letter-open{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(1.6rem,3.5vw,3rem);font-weight:300;color:var(--bone);margin-bottom:2.5rem;line-height:1.3;}
+.letter-para{font-family:'IM Fell English',serif;font-style:italic;font-size:clamp(.95rem,1.5vw,1.2rem);line-height:2.2;color:rgba(242,232,222,.52);margin-bottom:1.8rem;}
+.letter-para strong{color:var(--nude);font-weight:400;}
+.letter-sign{margin-top:3rem;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(1.8rem,4vw,3.5rem);font-weight:300;color:var(--ash);}
+ 
+/* ── §10 ENDING ── */
+#s10{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10vh 8vw;background:#0c070e;overflow:hidden;}
+.s10e{font-size:.63rem;letter-spacing:.6em;text-transform:uppercase;color:rgba(242,232,222,.16);margin-bottom:4rem;}
+.s10m{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(4rem,13vw,12rem);font-weight:300;line-height:.88;letter-spacing:-.02em;}
+.s10m .sk{color:transparent;-webkit-text-stroke:1.5px var(--bone);display:block;}
+.s10f{margin-top:3.5rem;font-size:clamp(.6rem,.9vw,.75rem);letter-spacing:.55em;text-transform:uppercase;color:var(--ash);}
+.s10h{margin-top:1.8rem;font-size:1.8rem;animation:hb 2.2s ease-in-out infinite;}
+.sunf-hint{margin-top:3rem;font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;color:rgba(242,232,222,.1);animation:blink 3s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:.1;}50%{opacity:.35;}}
+ 
+footer{position:relative;z-index:2;padding:2.5rem 8vw;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(242,232,222,.055);background:#060408;}
+.fl{font-family:'IM Fell English',serif;font-style:italic;font-size:.82rem;color:rgba(242,232,222,.18);}
+.fr{font-size:.58rem;letter-spacing:.42em;text-transform:uppercase;color:rgba(242,232,222,.1);}
+ 
+/* ── REVEAL ── */
+.r{opacity:0;transform:translateY(24px);transition:opacity 1.1s cubic-bezier(.22,1,.36,1),transform 1.1s cubic-bezier(.22,1,.36,1);}
+.r.on{opacity:1;transform:none;}
+.d2{transition-delay:.14s}.d3{transition-delay:.28s}.d4{transition-delay:.42s}.d5{transition-delay:.56s}
+ 
+/* ── KEYFRAMES ── */
+@keyframes fa{from{opacity:0}to{opacity:1}}
+@keyframes su{from{opacity:0;transform:translateY(105%)}to{opacity:1;transform:none}}
+@keyframes hb{0%,100%{transform:scale(1)}14%{transform:scale(1.28)}28%{transform:scale(1)}42%{transform:scale(1.16)}}
+ 
+/* ── MOBILE ── */
+@media(max-width:768px){
+  nav{padding:1.5rem 5vw;}
+  .s2w,.beauty-grid{grid-template-columns:1fr;}
+  .s2l{border-right:none;padding-right:0;padding-bottom:4rem;border-bottom:1px solid rgba(242,232,222,.06);}
+  .s2r{padding-left:0;}
+  .her-layout,.s8g{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:1rem;text-align:center;}
+  .dl{margin:0 5vw;}
+  .beauty-grid{gap:4rem;}
+}
+</style>
+</head>
+<body>
+ 
+<div id="dot"></div>
+<div id="ring"></div>
+<canvas id="canvas"></canvas>
+<canvas id="hcanvas"></canvas>
+<div id="pbar"></div>
+ 
+<nav>
+  <span class="nav-n">Nakshatra</span>
+  <span class="nav-s">∞ &nbsp; Always</span>
+</nav>
+ 
+<!-- §1 HERO -->
+<section id="s1">
+  <p class="ey">Baby, My Love &nbsp;·&nbsp; My Everything &nbsp;·&nbsp; My World</p>
+  <div class="nm">
+    <span><span>Nakshatra</span></span>
+    <span><span>Forever</span></span>
+  </div>
+  <p class="tg">Because I have you — I have everything.</p>
+  <div class="vl"></div>
+  <p class="hint">click anywhere for sunflowers 🌻</p>
+</section>
+ 
+<!-- §2 TOGETHER -->
+<section id="s2">
+  <div class="s2w">
+    <div class="s2l">
+      <p class="lbl r">01 — Together</p>
+      <h2 class="bs r d2">We are finally<br><em>together,</em><br>forever.</h2>
+      <p class="bp r d3">You came into my life and changed everything in the most beautiful way. With you, I learned what love is — its depth, its patience, its quiet power to transform a soul entire. You are my greatest before and my most beautiful after.</p>
+    </div>
+    <div class="s2r r d2">
+      <span class="an">∞</span>
+      <p class="pq">"I have you by my side — and that alone makes every breath richer, every morning softer, every night worth staying awake for."</p>
+    </div>
+  </div>
+</section>
+ 
+<div class="dl" data-t="her eyes · the universe lives there"></div>
+ 
+<!-- §3 HER EYES -->
+<section id="s3">
+  <div class="s3i">
+    <div class="eyeline r">
+      <span>Her</span>
+      <span class="gl">Eyes.</span>
+      <span class="sk">Everything.</span>
+    </div>
+    <blockquote class="mq r d2">
+      When I look into your eyes, Nakshatra, I don't just see you — I see home. I see every answer I was searching for. I see a depth that no ocean could rival, a warmth that no sun could match. Your eyes hold entire galaxies, and I am endlessly lost and endlessly found in them.
+    </blockquote>
+    <p class="st r d3">
+      They are soft &nbsp;·&nbsp; and devastating &nbsp;·&nbsp; and the most beautiful thing I have ever seen<br>
+      When you look at me &nbsp;·&nbsp; I feel chosen &nbsp;·&nbsp; by the universe itself
+    </p>
+  </div>
+</section>
+ 
+<!-- §4 HER BEAUTY -->
+<section id="s4">
+  <div class="beauty-grid">
+    <div class="bg-left">
+      <p class="lbl r">03 — Her</p>
+      <div class="bigword r d2">Beautiful<br>Beyond<br>Words</div>
+      <p class="desc r d3">You are not just beautiful, Nakshatra. You are the kind of beautiful that stops time. The kind that makes every room warmer just by entering it. The kind that lives not just in your face — but in how you laugh, how you care, how you love.</p>
+    </div>
+    <div class="bg-right">
+      <div class="beauty-line r d2">
+        <p class="bl-num">01</p>
+        <p class="bl-title">The way you smile</p>
+        <p class="bl-body">It breaks open the whole world. Soft, real, yours — nothing I have ever seen compares.</p>
+      </div>
+      <div class="beauty-line r d3">
+        <p class="bl-num">02</p>
+        <p class="bl-title">The way you look at me</p>
+        <p class="bl-body">Like I matter. Like I am enough. Like I am yours. I live for that look.</p>
+      </div>
+      <div class="beauty-line r d4">
+        <p class="bl-num">03</p>
+        <p class="bl-title">Your presence</p>
+        <p class="bl-body">The room changes when you walk in. The air gets softer. My heart gets louder.</p>
+      </div>
+      <div class="beauty-line r d5">
+        <p class="bl-num">04</p>
+        <p class="bl-title">Your soul</p>
+        <p class="bl-body">The most beautiful part of you — the one that chose me, the one I love most deeply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div class="dl" data-t="I love you so much my baby 💋"></div>
+ 
+<!-- §5 DECLARATION -->
+<section id="s5">
+  <div class="s5bg">Love</div>
+  <div class="s5c">
+    <p class="s5e r">I Love You</p>
+    <div class="s5d r d2">
+      I Love<br>
+      <span class="il">You So Much</span>
+      My Baby
+    </div>
+    <p class="s5s r d3">💋 &nbsp;&nbsp; 🫂 &nbsp;&nbsp; ❤️</p>
+    <div class="s5hearts r d4">🌻 &nbsp; ❤️ &nbsp; 🌻</div>
+  </div>
+</section>
+ 
+<!-- §6 SOUL -->
+<section id="s6">
+  <div class="s6inner">
+    <p class="lbl r">04 — What you did to me</p>
+    <h2 class="soul-header r d2">
+      You chose my<br><em>soul.</em>
+    </h2>
+    <div class="soul-body">
+      <p class="r d2">Thank you for choosing me, Nakshatra. <strong>You didn't just choose a person — you chose my soul, my heart, my entire existence.</strong> You looked at all of me — every scar I tried to hide, every fear I couldn't name, every broken piece I thought no one would ever want — and you still stayed. You still chose. That is the most powerful thing anyone has ever done for me.</p>
+      <p class="r d3">Every breath I take feels deeper because it's for you. <strong>I am yours — in love, in loyalty, in every heartbeat.</strong> Not because I have to be. But because nothing in this world feels more right than belonging to you. You are the reason I believe in love, in fate, in the idea that some things are simply written to happen.</p>
+      <p class="r d4"><strong>In every lifetime, in every universe, in every version of this world — I would find you. I would choose you. I would love you.</strong> Over and over and over again. You are not just my person. You are my purpose.</p>
+    </div>
+  </div>
+</section>
+ 
+<div class="dl" data-t="her laugh · her voice · her everything"></div>
+ 
+<!-- §7 HER — detailed beauty notes -->
+<section id="s7">
+  <p class="lbl r" style="padding:0 8vw 3rem;">05 — Everything about her</p>
+  <div class="her-layout">
+    <div class="her-cell r">
+      <span class="hc-icon">🌻</span>
+      <h3 class="hc-title">Her Laugh</h3>
+      <p class="hc-body">The most alive sound in the world. When you laugh, everything else goes quiet — I only want to hear that forever.</p>
+    </div>
+    <div class="her-cell r d2">
+      <span class="hc-icon">✨</span>
+      <h3 class="hc-title">Her Eyes</h3>
+      <p class="hc-body">Deep, warm, honest. They are the first place I ever felt truly seen. I could look into them for a thousand lifetimes and still not be done.</p>
+    </div>
+    <div class="her-cell r d3">
+      <span class="hc-icon">🌸</span>
+      <h3 class="hc-title">Her Softness</h3>
+      <p class="hc-body">The way you are gentle with everything you love — it is the most beautiful kind of strength I have ever witnessed.</p>
+    </div>
+    <div class="her-cell r d2">
+      <span class="hc-icon">💛</span>
+      <h3 class="hc-title">Her Love</h3>
+      <p class="hc-body">Rare. Deep. Transforming. The kind of love that changes you permanently into someone better. You loved me into wholeness.</p>
+    </div>
+    <div class="her-cell r d3">
+      <span class="hc-icon">🌙</span>
+      <h3 class="hc-title">Her Presence</h3>
+      <p class="hc-body">The room breathes differently when you are in it. Calmer. Warmer. More alive. You carry something luminous wherever you go.</p>
+    </div>
+    <div class="her-cell r d4">
+      <span class="hc-icon">🔥</span>
+      <h3 class="hc-title">Her Looks</h3>
+      <p class="hc-body">You are devastatingly, effortlessly beautiful. You don't try — you just are. And it renders me speechless every single time.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- §8 VOWS GRID -->
+<section id="s8">
+  <div class="s8g r">
+    <div class="sc">
+      <span class="cn">01</span>
+      <h3 class="ct">My Destiny</h3>
+      <p class="cb">Written in my stars before I knew your name. Every road I walked led me here — to you.</p>
+    </div>
+    <div class="sc">
+      <span class="cn">02</span>
+      <h3 class="ct">My Soul's Choice</h3>
+      <p class="cb">You chose my soul, my heart, my entire existence. I will spend every lifetime being worthy of that.</p>
+    </div>
+    <div class="sc">
+      <span class="cn">03</span>
+      <h3 class="ct">My Entire World</h3>
+      <p class="cb">You are my world, my baby ❤️ — my morning reason and my night's peace.</p>
+    </div>
+    <div class="sc">
+      <span class="cn">04</span>
+      <h3 class="ct">In Loyalty</h3>
+      <p class="cb">I am yours in love, in loyalty, in every heartbeat — completely and without condition.</p>
+    </div>
+    <div class="sc">
+      <span class="cn">05</span>
+      <h3 class="ct">My Forever</h3>
+      <p class="cb">You are my forever, my destiny, my everything. Nothing before you was enough. Everything after is you.</p>
+    </div>
+    <div class="sc">
+      <span class="cn">06</span>
+      <h3 class="ct">Every Lifetime</h3>
+      <p class="cb">I am yours in every heartbeat and every lifetime — in this world and every world after.</p>
+    </div>
+  </div>
+</section>
+ 
+<div class="dl" data-t="a letter, only for you"></div>
+ 
+<!-- §9 LOVE LETTER -->
+<section id="s9">
+  <div class="letter-wrap">
+    <p class="letter-from r">A letter — only for Nakshatra</p>
+    <h2 class="letter-open r d2">My Dearest Baby,</h2>
+    <p class="letter-para r d2">I used to think love was something you find — like a destination you arrive at. But with you, I learned it is something you <strong>become</strong>. You didn't just walk into my life. You walked into every part of me — the parts I was proud of and the parts I was ashamed of — and you loved all of it. That is a gift I will never stop being grateful for.</p>
+    <p class="letter-para r d3">Some nights I still can't believe this is real. That <strong>you are real</strong>. That someone as extraordinary as you — as beautiful, as deep, as warm — chose me. Of all the people in this world, in this universe, you reached for my hand. I hold that so carefully. I hold you so carefully.</p>
+    <p class="letter-para r d4">You have made me braver. Softer. More alive. <strong>Before you, I was surviving. With you, I am living.</strong> You filled in every silence I thought would stay empty forever. You answered questions I hadn't even asked yet. You are the most beautiful answer this life has ever given me.</p>
+    <p class="letter-para r d5">I love you, Nakshatra — not just today, not just in the good moments, but in every single version of this story. <strong>I love your eyes that hold entire worlds. I love your laugh that breaks open the sky. I love your soul that chose mine.</strong> I love you in a way I have no words big enough for — so instead I will just spend every day showing you, in every small and enormous way I can.</p>
+    <p class="letter-para r d5" style="color:rgba(242,232,222,.7);"><strong>You are my world, my baby. I love you sooo much. 💋🫂❤️🌻</strong></p>
+    <p class="letter-sign r d5">— Yours, completely &amp; forever 💗</p>
+  </div>
+</section>
+ 
+<!-- §10 ENDING -->
+<section id="s10">
+  <p class="s10e r">You are my world · my baby</p>
+  <div class="s10m r d2">
+    <span class="sk">You Are</span>
+    My World
+  </div>
+  <p class="s10f r d3">Forever &nbsp;·&nbsp; Always &nbsp;·&nbsp; Completely Yours</p>
+  <div class="s10h r d4">❤️</div>
+  <p class="sunf-hint r d5">click anywhere · sunflowers fall for you 🌻</p>
+</section>
+ 
+<footer>
+  <span class="fl">For Nakshatra — my forever, my love 💗</span>
+  <span class="fr">I Love You · Always · 🌻</span>
+</footer>
+ 
+<script>
+/* ── CURSOR ── */
+const dot=document.getElementById('dot'),ring=document.getElementById('ring');
+let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+(function l(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(l);})();
+ 
+/* ── SCROLL PROGRESS ── */
+const pb=document.getElementById('pbar');
+window.addEventListener('scroll',()=>{pb.style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%';});
+ 
+/* ── DUST CANVAS ── */
+const cv=document.getElementById('canvas'),cx=cv.getContext('2d');
+let W=cv.width=innerWidth,H=cv.height=innerHeight;
+window.addEventListener('resize',()=>{W=cv.width=innerWidth;H=cv.height=innerHeight;});
+const pts=Array.from({length:55},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.1+.3,dx:(Math.random()-.5)*.12,dy:-(Math.random()*.25+.05),a:Math.random()*.13+.04}));
+(function dr(){
+  cx.clearRect(0,0,W,H);
+  pts.forEach(p=>{cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=`rgba(190,168,148,${p.a})`;cx.fill();p.x+=p.dx;p.y+=p.dy;if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}});
+  requestAnimationFrame(dr);
+})();
+ 
+/* ── AMBIENT FLOATING HEARTS ── */
+const hcv=document.getElementById('hcanvas');
+const hctx=hcv.getContext('2d');
+hcv.width=innerWidth;hcv.height=innerHeight;
+window.addEventListener('resize',()=>{hcv.width=innerWidth;hcv.height=innerHeight;});
+const heartPts=Array.from({length:18},()=>makeHP());
+function makeHP(){
+  return{x:Math.random()*innerWidth,y:innerHeight+Math.random()*200,dy:Math.random()*.4+.2,dx:(Math.random()-.5)*.3,a:Math.random()*.18+.04,s:Math.random()*10+6,phase:Math.random()*Math.PI*2};
+}
+function drawHeart(ctx,x,y,s,a){
+  ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#c0304a';ctx.beginPath();
+  ctx.moveTo(x,y);ctx.bezierCurveTo(x,y-s*.35,x-s*.5,y-s*.7,x-s*.5,y-s*.35);
+  ctx.bezierCurveTo(x-s*.5,y+s*.15,x,y+s*.55,x,y+s*.55);
+  ctx.bezierCurveTo(x,y+s*.55,x+s*.5,y+s*.15,x+s*.5,y-s*.35);
+  ctx.bezierCurveTo(x+s*.5,y-s*.7,x,y-s*.35,x,y);
+  ctx.fill();ctx.restore();
+}
+let hTick=0;
+(function hdr(){
+  hTick++;
+  hctx.clearRect(0,0,hcv.width,hcv.height);
+  heartPts.forEach(p=>{
+    p.y-=p.dy;p.x+=Math.sin(hTick*.012+p.phase)*.35;
+    drawHeart(hctx,p.x,p.y,p.s,p.a);
+    if(p.y<-30)Object.assign(p,makeHP());
+  });
+  requestAnimationFrame(hdr);
+})();
+ 
+/* ── SUNFLOWER BURST ON CLICK ── */
+function spawnSunflowers(ex,ey){
+  const count=10+Math.floor(Math.random()*6);
+  for(let i=0;i<count;i++){
+    const el=document.createElement('div');
+    el.className='sf';
+    el.textContent='🌻';
+    const angle=Math.random()*Math.PI*2;
+    const dist1=40+Math.random()*60;
+    const dist2=120+Math.random()*220;
+    const rot=(Math.random()-0.5)*720;
+    el.style.left=ex+'px';
+    el.style.top=ey+'px';
+    el.style.setProperty('--dx1',Math.cos(angle)*dist1+'px');
+    el.style.setProperty('--dy1',Math.sin(angle)*dist1-30+'px');
+    el.style.setProperty('--dx2',Math.cos(angle)*dist2+(Math.random()-.5)*80+'px');
+    el.style.setProperty('--dy2',(Math.sin(angle)*dist2+180+Math.random()*120)+'px');
+    el.style.setProperty('--rot',rot+'deg');
+    el.style.fontSize=(1+Math.random()*.8)+'rem';
+    const dur=1.8+Math.random()*1.4;
+    el.style.animationDuration=dur+'s';
+    el.style.animationDelay=(Math.random()*.15)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),dur*1000+300);
+  }
+  /* also burst a couple hearts */
+  for(let i=0;i<4;i++){
+    const h=document.createElement('div');
+    h.className='fh';
+    h.textContent=['❤️','💛','🧡','💗'][Math.floor(Math.random()*4)];
+    h.style.left=(ex+(Math.random()-.5)*60)+'px';
+    h.style.top=ey+'px';
+    h.style.setProperty('--hr',(Math.random()-.5)*30+'deg');
+    const hd=1.2+Math.random()*.8;
+    h.style.animationDuration=hd+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),hd*1000+200);
+  }
+}
+ 
+document.addEventListener('click',e=>spawnSunflowers(e.clientX,e.clientY));
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0];
+  spawnSunflowers(t.clientX,t.clientY);
+});
+ 
+/* ── SCROLL REVEAL ── */
+const rs=document.querySelectorAll('.r');
+const io=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('on');io.unobserve(el.target);}});},{threshold:.1});
+rs.forEach(e=>io.observe(e));
+ 
+/* ── CELL HOVER ── */
+document.querySelectorAll('.sc').forEach(c=>{
+  c.addEventListener('mouseenter',()=>c.querySelector('.ct').style.color='#f2e8de');
+  c.addEventListener('mouseleave',()=>c.querySelector('.ct').style.color='');
+});
+ 
+/* ── AUTO SUNFLOWERS burst on load after 3s ── */
+setTimeout(()=>{
+  spawnSunflowers(innerWidth*.5,innerHeight*.4);
+  setTimeout(()=>spawnSunflowers(innerWidth*.25,innerHeight*.6),400);
+  setTimeout(()=>spawnSunflowers(innerWidth*.75,innerHeight*.5),700);
+},2800);
+</script>
+</body>
+</html>
+ 
+make this website colourful and add all animations
